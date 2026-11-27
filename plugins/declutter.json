@@ -1,0 +1,47 @@
+{
+  "id": "declutter",
+  "name": "Declutter",
+  "description": "Hides extras you may not want: the gift button, nameplates, avatar decorations, profile effects and server tags.",
+  "version": "1.0.0",
+  "authors": [
+    "Prism"
+  ],
+  "note": "Only hides things on your own screen. Screens already open update when you reopen them.",
+  "settings": [
+    {
+      "key": "gift",
+      "label": "Hide the gift button",
+      "description": "In the message box",
+      "type": "switch",
+      "default": true
+    },
+    {
+      "key": "nameplates",
+      "label": "Hide nameplates",
+      "description": "The decorative backgrounds behind names in lists",
+      "type": "switch",
+      "default": true
+    },
+    {
+      "key": "decorations",
+      "label": "Hide avatar decorations",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "key": "effects",
+      "label": "Hide profile effects",
+      "description": "Animated effects on profiles",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "key": "tags",
+      "label": "Hide server tags",
+      "description": "The small server badges next to names",
+      "type": "switch",
+      "default": false
+    }
+  ],
+  "main": "declutter.js"
+}

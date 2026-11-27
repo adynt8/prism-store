@@ -53,6 +53,116 @@
     "main": "custom-font.js"
   },
   {
+    "id": "declutter",
+    "name": "Declutter",
+    "description": "Hides extras you may not want: the gift button, nameplates, avatar decorations, profile effects and server tags.",
+    "version": "1.0.0",
+    "authors": [
+      "Prism"
+    ],
+    "note": "Only hides things on your own screen. Screens already open update when you reopen them.",
+    "settings": [
+      {
+        "key": "gift",
+        "label": "Hide the gift button",
+        "description": "In the message box",
+        "type": "switch",
+        "default": true
+      },
+      {
+        "key": "nameplates",
+        "label": "Hide nameplates",
+        "description": "The decorative backgrounds behind names in lists",
+        "type": "switch",
+        "default": true
+      },
+      {
+        "key": "decorations",
+        "label": "Hide avatar decorations",
+        "type": "switch",
+        "default": false
+      },
+      {
+        "key": "effects",
+        "label": "Hide profile effects",
+        "description": "Animated effects on profiles",
+        "type": "switch",
+        "default": false
+      },
+      {
+        "key": "tags",
+        "label": "Hide server tags",
+        "description": "The small server badges next to names",
+        "type": "switch",
+        "default": false
+      }
+    ],
+    "main": "declutter.js"
+  },
+  {
+    "id": "member-count",
+    "name": "Member Count",
+    "description": "Shows a server's online and total member counts next to its name.",
+    "version": "1.0.0",
+    "authors": [
+      "Prism"
+    ],
+    "note": "Counts come from what Discord has already loaded, so the online number can take a moment to appear after opening a server.",
+    "settings": [
+      {
+        "key": "show",
+        "label": "Next to the server name",
+        "type": "select",
+        "default": "both",
+        "options": [
+          {
+            "label": "Online and members",
+            "value": "both"
+          },
+          {
+            "label": "Members only",
+            "value": "members"
+          },
+          {
+            "label": "Online only",
+            "value": "online"
+          },
+          {
+            "label": "Off",
+            "value": "off"
+          }
+        ]
+      },
+      {
+        "key": "chatHeader",
+        "label": "Discord's member count in the chat header",
+        "description": "Turns on Discord's own, normally hidden, count under the channel name",
+        "type": "switch",
+        "default": true
+      }
+    ],
+    "main": "member-count.js"
+  },
+  {
+    "id": "read-all",
+    "name": "Read All",
+    "description": "One button to mark every unread channel and DM as read.",
+    "version": "1.0.0",
+    "authors": [
+      "Prism"
+    ],
+    "note": "This tells Discord you've read everything, and it can't be undone. It only runs when you tap the button.",
+    "settings": [
+      {
+        "key": "markAll",
+        "label": "Mark everything as read",
+        "description": "Clears all unread markers and mention badges",
+        "type": "action"
+      }
+    ],
+    "main": "read-all.js"
+  },
+  {
     "id": "text-size",
     "name": "Text Size",
     "description": "Scales Discord's text up or down.",

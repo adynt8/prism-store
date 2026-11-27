@@ -1,0 +1,19 @@
+{
+  "id": "read-all",
+  "name": "Read All",
+  "description": "One button to mark every unread channel and DM as read.",
+  "version": "1.0.0",
+  "authors": [
+    "Prism"
+  ],
+  "note": "This tells Discord you've read everything, and it can't be undone. It only runs when you tap the button.",
+  "settings": [
+    {
+      "key": "markAll",
+      "label": "Mark everything as read",
+      "description": "Clears all unread markers and mention badges",
+      "type": "action"
+    }
+  ],
+  "main": "read-all.js"
+}

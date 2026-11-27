@@ -59,6 +59,14 @@ with `api.setting("key")`. The plugin restarts when one changes.
 
 ## What `api` has
 
+- `api.ui.addPropsTransform("ComponentName", fn)`: change what a part of
+  Discord is given. `api.ui.hideComponent("ComponentName")`: stop it showing.
+  Names come from Prism's **Record screens** switch plus Export diagnostics
+  (`Prism/debug/components.json`).
+- `api.ui.alert(title, message)`: a system alert.
+- A setting of `"type": "action"` is a button on the plugin's page; it calls
+  `actions[key](api)` on the plugin's definition.
+
 - `api.ui.addTextTransform(fn)`: change the props of every React Native `<Text>`.
 - `api.setting(key)`, `api.storage`: options and the plugin's own saved data.
 - `api.metro` (`find`, `waitFor`, ...) and `api.filters`: find Discord's modules.
@@ -72,5 +80,7 @@ before adding someone's plugin.
 
 - Cosmetic and UI changes only.
 - Never read, store or send Discord tokens, passwords or messages.
-- No automation: nothing that sends messages or acts as the user.
+- Nothing runs by itself. A plugin may offer a button for something the user
+  could do by hand (like marking channels as read), but it must only act when
+  tapped, say what it does, and never send messages.
 - Don't load code from other places at runtime.
