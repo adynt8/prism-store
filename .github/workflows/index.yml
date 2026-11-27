@@ -1,0 +1,26 @@
+name: Plugin index
+
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/**", "tools/build-index.mjs"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/build-index.mjs
+      - name: Commit index.json if it changed
+        run: |
+          if [ -n "$(git status --porcelain plugins/index.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add plugins/index.json
+            git commit -m "Update plugin index"
+            git push
+          fi

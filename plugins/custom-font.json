@@ -1,0 +1,53 @@
+{
+  "id": "custom-font",
+  "name": "Custom Font",
+  "description": "Replaces Discord's font with one built into iOS. Code stays monospaced.",
+  "version": "1.0.0",
+  "authors": [
+    "Prism"
+  ],
+  "note": "Changes Discord's React Native text. On iOS, chat messages are drawn natively and may not change.",
+  "settings": [
+    {
+      "key": "font",
+      "label": "Font",
+      "type": "select",
+      "default": "Avenir Next",
+      "options": [
+        {
+          "label": "System (San Francisco)",
+          "value": "System"
+        },
+        {
+          "label": "Avenir Next",
+          "value": "Avenir Next"
+        },
+        {
+          "label": "Futura",
+          "value": "Futura"
+        },
+        {
+          "label": "Gill Sans",
+          "value": "Gill Sans"
+        },
+        {
+          "label": "Georgia",
+          "value": "Georgia"
+        },
+        {
+          "label": "Baskerville",
+          "value": "Baskerville"
+        },
+        {
+          "label": "Chalkboard SE",
+          "value": "Chalkboard SE"
+        },
+        {
+          "label": "Menlo",
+          "value": "Menlo"
+        }
+      ]
+    }
+  ],
+  "main": "custom-font.js"
+}

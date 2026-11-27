@@ -1,0 +1,41 @@
+{
+  "id": "text-size",
+  "name": "Text Size",
+  "description": "Scales Discord's text up or down.",
+  "version": "1.0.0",
+  "authors": [
+    "Prism"
+  ],
+  "note": "Changes Discord's React Native text. On iOS, chat messages are drawn natively and may not change.",
+  "settings": [
+    {
+      "key": "scale",
+      "label": "Size",
+      "type": "select",
+      "default": 1.1,
+      "options": [
+        {
+          "label": "85%",
+          "value": 0.85
+        },
+        {
+          "label": "90%",
+          "value": 0.9
+        },
+        {
+          "label": "110%",
+          "value": 1.1
+        },
+        {
+          "label": "120%",
+          "value": 1.2
+        },
+        {
+          "label": "135%",
+          "value": 1.35
+        }
+      ]
+    }
+  ],
+  "main": "text-size.js"
+}

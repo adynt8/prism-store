@@ -1,0 +1,76 @@
+# Prism plugins
+
+Everything in this folder shows up in Prism's **Browse plugins** screen.
+
+## Adding a plugin
+
+Add two files, named after the plugin's id (letters, numbers, `.`, `_`, `-`):
+
+**`plugins/my-plugin.json`**
+
+```json
+{
+  "id": "my-plugin",
+  "name": "My Plugin",
+  "description": "One line on what it changes.",
+  "version": "1.0.0",
+  "authors": ["Who made it"]
+}
+```
+
+`authors` is the credit shown in the browser and on the plugin's page. Bump
+`version` whenever the code changes: that's how installed copies know to update.
+
+**`plugins/my-plugin.js`**
+
+```js
+var __prismPlugin = {
+  default: {
+    start(api) {
+      // Runs when the plugin is switched on.
+      api.ui.addTextTransform((props) =>
+        Object.assign({}, props, { style: [props.style, { letterSpacing: 0.5 }] }),
+      );
+    },
+    stop(api) {
+      // Optional. Anything done through `api` is undone automatically.
+    },
+  },
+};
+```
+
+Commit both files. `plugins/index.json` is rebuilt automatically (see the
+Actions tab if it fails; it says what's wrong with the manifest). It can take
+a few minutes for phones to see the change.
+
+## Options
+
+A manifest can declare options; Prism draws them and the plugin reads them
+with `api.setting("key")`. The plugin restarts when one changes.
+
+```json
+"settings": [
+  { "key": "size", "label": "Size", "type": "select", "default": 1.1,
+    "options": [{ "label": "Small", "value": 0.9 }, { "label": "Large", "value": 1.1 }] },
+  { "key": "bold", "label": "Bold", "type": "switch", "default": false }
+],
+"note": "Optional text shown under the options."
+```
+
+## What `api` has
+
+- `api.ui.addTextTransform(fn)`: change the props of every React Native `<Text>`.
+- `api.setting(key)`, `api.storage`: options and the plugin's own saved data.
+- `api.metro` (`find`, `waitFor`, ...) and `api.filters`: find Discord's modules.
+- `api.patcher` (`before`, `after`, `instead`): wrap their functions.
+- `api.logger`: lines go to `Prism/prism.log`.
+
+## Rules for what goes here
+
+Plugins run inside Discord with the same access Prism has, so read the code
+before adding someone's plugin.
+
+- Cosmetic and UI changes only.
+- Never read, store or send Discord tokens, passwords or messages.
+- No automation: nothing that sends messages or acts as the user.
+- Don't load code from other places at runtime.
