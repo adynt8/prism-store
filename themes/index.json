@@ -1,0 +1,107 @@
+[
+  {
+    "id": "catppuccin-mocha",
+    "name": "Catppuccin Mocha",
+    "description": "Palette by Catppuccin (MIT).",
+    "version": "1.0.0",
+    "authors": [
+      "Prism"
+    ],
+    "palette": {
+      "bg": "#1e1e2e",
+      "secondary": "#181825",
+      "tertiary": "#11111b",
+      "floating": "#313244",
+      "raised": "#313244",
+      "text": "#cdd6f4",
+      "muted": "#a6adc8",
+      "accent": "#cba6f7",
+      "link": "#89b4fa",
+      "border": "#45475a"
+    }
+  },
+  {
+    "id": "dracula",
+    "name": "Dracula",
+    "description": "Palette by Dracula Theme (MIT).",
+    "version": "1.0.0",
+    "authors": [
+      "Prism"
+    ],
+    "palette": {
+      "bg": "#282a36",
+      "secondary": "#21222c",
+      "tertiary": "#191a21",
+      "floating": "#343746",
+      "raised": "#44475a",
+      "text": "#f8f8f2",
+      "muted": "#a9abb9",
+      "accent": "#bd93f9",
+      "link": "#8be9fd",
+      "border": "#44475a"
+    }
+  },
+  {
+    "id": "midnight",
+    "name": "Midnight",
+    "description": "Pure black, for OLED screens.",
+    "version": "1.0.0",
+    "authors": [
+      "Prism"
+    ],
+    "palette": {
+      "bg": "#000000",
+      "secondary": "#060608",
+      "tertiary": "#000000",
+      "floating": "#0e0e12",
+      "raised": "#131318",
+      "text": "#ececf1",
+      "muted": "#8e8e99",
+      "accent": "#8b7bff",
+      "link": "#7fa8ff",
+      "border": "#1d1d24"
+    }
+  },
+  {
+    "id": "nord",
+    "name": "Nord",
+    "description": "Palette by Arctic Ice Studio (MIT).",
+    "version": "1.0.0",
+    "authors": [
+      "Prism"
+    ],
+    "palette": {
+      "bg": "#2e3440",
+      "secondary": "#2a2f3a",
+      "tertiary": "#242933",
+      "floating": "#3b4252",
+      "raised": "#3b4252",
+      "text": "#eceff4",
+      "muted": "#a3adbf",
+      "accent": "#88c0d0",
+      "link": "#81a1c1",
+      "border": "#434c5e"
+    }
+  },
+  {
+    "id": "rose-pine",
+    "name": "Rosé Pine",
+    "description": "Palette by Rosé Pine (MIT).",
+    "version": "1.0.0",
+    "authors": [
+      "Prism"
+    ],
+    "palette": {
+      "bg": "#191724",
+      "secondary": "#1f1d2e",
+      "tertiary": "#14121f",
+      "floating": "#26233a",
+      "raised": "#26233a",
+      "text": "#e0def4",
+      "muted": "#908caa",
+      "accent": "#c4a7e7",
+      "link": "#9ccfd8",
+      "border": "#2a2740"
+    }
+  }
+]

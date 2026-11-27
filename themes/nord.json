@@ -1,0 +1,21 @@
+{
+  "id": "nord",
+  "name": "Nord",
+  "description": "Palette by Arctic Ice Studio (MIT).",
+  "version": "1.0.0",
+  "authors": [
+    "Prism"
+  ],
+  "palette": {
+    "bg": "#2e3440",
+    "secondary": "#2a2f3a",
+    "tertiary": "#242933",
+    "floating": "#3b4252",
+    "raised": "#3b4252",
+    "text": "#eceff4",
+    "muted": "#a3adbf",
+    "accent": "#88c0d0",
+    "link": "#81a1c1",
+    "border": "#434c5e"
+  }
+}

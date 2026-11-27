@@ -1,5 +1,5 @@
-// Rebuilds plugins/index.json from every plugins/<id>.json manifest.
-// Run by .github/workflows/index.yml whenever plugins/ changes.
+// Rebuilds plugins/index.json and themes/index.json from the files in those
+// folders. Run by .github/workflows/index.yml whenever they change.
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -30,6 +30,40 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "
   index.push({ ...manifest, main: id + ".js" });
 }
 
+// Themes: one JSON file each, colours as #rrggbb.
+const themes = [];
+const HEX = /^#[0-9a-fA-F]{6}$/;
+const HEX_ALPHA = /^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/;
+const PALETTE = ["bg", "secondary", "tertiary", "floating", "raised", "text", "muted", "accent", "link", "border"];
+if (existsSync("themes")) {
+  for (const file of readdirSync("themes").filter((f) => f.endsWith(".json") && f !== "index.json").sort()) {
+    const id = file.slice(0, -5);
+    const fail = (why) => {
+      console.error(`themes/${file}: ${why}`);
+      failed = true;
+    };
+    let theme;
+    try {
+      theme = JSON.parse(readFileSync(join("themes", file), "utf8"));
+    } catch (e) {
+      fail("not valid JSON (" + e.message + ")");
+      continue;
+    }
+    if (!ID.test(id) || theme.id !== id) fail(`"id" must be "${id}", matching the file name`);
+    if (typeof theme.name !== "string" || !theme.name) fail('needs a "name"');
+    if (!Array.isArray(theme.authors) || !theme.authors.length) fail('needs "authors": ["who made it"]');
+    if (typeof theme.version !== "string") fail('needs a "version", e.g. "1.0.0"');
+    for (const key of PALETTE) {
+      if (!HEX.test((theme.palette || {})[key] || "")) fail(`palette.${key} must be a colour like "#1e1e2e"`);
+    }
+    for (const [name, value] of Object.entries(theme.tokens || {})) {
+      if (!/^[A-Z0-9_]+$/.test(name) || !HEX_ALPHA.test(value)) fail(`tokens.${name} must be a colour like "#1e1e2e" or "#1e1e2e80"`);
+    }
+    themes.push(theme);
+  }
+}
+
 if (failed) process.exit(1);
 writeFileSync(join(dir, "index.json"), JSON.stringify(index, null, 2) + "\n");
-console.log(`index.json: ${index.length} plugin(s)`);
+if (existsSync("themes")) writeFileSync(join("themes", "index.json"), JSON.stringify(themes, null, 2) + "\n");
+console.log(`index.json: ${index.length} plugin(s), ${themes.length} theme(s)`);

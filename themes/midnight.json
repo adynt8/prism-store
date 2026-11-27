@@ -1,0 +1,21 @@
+{
+  "id": "midnight",
+  "name": "Midnight",
+  "description": "Pure black, for OLED screens.",
+  "version": "1.0.0",
+  "authors": [
+    "Prism"
+  ],
+  "palette": {
+    "bg": "#000000",
+    "secondary": "#060608",
+    "tertiary": "#000000",
+    "floating": "#0e0e12",
+    "raised": "#131318",
+    "text": "#ececf1",
+    "muted": "#8e8e99",
+    "accent": "#8b7bff",
+    "link": "#7fa8ff",
+    "border": "#1d1d24"
+  }
+}

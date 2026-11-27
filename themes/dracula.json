@@ -1,0 +1,21 @@
+{
+  "id": "dracula",
+  "name": "Dracula",
+  "description": "Palette by Dracula Theme (MIT).",
+  "version": "1.0.0",
+  "authors": [
+    "Prism"
+  ],
+  "palette": {
+    "bg": "#282a36",
+    "secondary": "#21222c",
+    "tertiary": "#191a21",
+    "floating": "#343746",
+    "raised": "#44475a",
+    "text": "#f8f8f2",
+    "muted": "#a9abb9",
+    "accent": "#bd93f9",
+    "link": "#8be9fd",
+    "border": "#44475a"
+  }
+}
