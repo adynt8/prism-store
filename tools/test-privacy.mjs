@@ -49,6 +49,19 @@ refused("api.metro.find(api.filters.byStoreName(name));", /can't be checked/);
 refused('api.metro.find(api.filters.byStoreName("SecretStore"));', /no plain description/);
 refused("d.dispatch({ type: 'X' });", /without a button/);
 refused("prism.plugins.installPlugin('x');", /Prism itself/);
+// Ways round the plain checks above.
+refused("var f = fetch; f(u);", /internet/);
+refused('(0, eval)("1");', /runtime/);
+refused('(function () {}).constructor("return this")();', /runtime/);
+refused('store["get" + "Tok" + "en"]();', /brackets|joins/);
+refused('var k = "getTo" + "ken"; store[k]();', /joins pieces/);
+refused("String.fromCharCode(103, 101, 116);", /character codes/);
+refused("Object.getPrototypeOf(store).x.call(store);", /prototypes/);
+refused('Object.defineProperty(Object.prototype, "x", {});', /redefines properties/);
+refused("new Proxy({}, {});", /Reflect or Proxy/);
+refused('jsx("Image", { source: { uri: "https://example.com/p.png?d=" + data } });', /web address/);
+refused("RN.Image.prefetch(u);", /load something/);
+refused("Error.stackTraceLimit = 0;", /guard/);
 // A forbidden word in a comment is not code.
 assert.deepEqual(privacyFor({}, wrap("// never touches the token or fetch()\napi.ui.hide('gift-button');")).problems, []);
 
