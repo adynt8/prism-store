@@ -30,6 +30,16 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "
   const hasCode = existsSync(join(dir, id + ".js"));
   const hasRules = Array.isArray(manifest.rules) && manifest.rules.length > 0;
   if (!hasCode && !hasRules) fail(`needs plugins/${id}.js or a "rules" list`);
+  if (hasCode) {
+    const code = readFileSync(join(dir, id + ".js"), "utf8");
+    try {
+      new Function(code);
+    } catch (e) {
+      fail(`${id}.js doesn't parse (${e.message})`);
+    }
+    if (!/__prismPlugin\s*=/.test(code)) fail(`${id}.js must set "var __prismPlugin = { default: { ... } }"`);
+    if (/\basync\s+function\b|\bawait\s|\bclass\s+\w/.test(code.replace(/\/\/.*$/gm, ""))) fail(`${id}.js uses class or async/await, which Discord's JavaScript engine may not run`);
+  }
   const entry = { ...manifest };
   if (hasCode) entry.main = id + ".js";
   else delete entry.main;

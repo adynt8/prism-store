@@ -2,8 +2,8 @@
 
 Everything in this folder shows up in Prism's **Browse plugins** screen.
 
-The full guide and API reference are on the site (`docs/guide.html`,
-`docs/api.html`). In short, there are two kinds of plugin:
+The full guide and API reference are on the Prism site (source in
+`adynt8/prism-site`: `guide.html` and `api.html`). In short, there are two kinds of plugin:
 
 - **Rules plugins** are one `.json` file with a `"rules"` list (hide, show or
   restyle named parts of Discord). No code, and they work on every platform

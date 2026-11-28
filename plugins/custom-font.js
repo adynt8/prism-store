@@ -1,1 +1,37 @@
-"use strict";var __prismPlugin=(()=>{var r=Object.defineProperty;var l=Object.getOwnPropertyDescriptor;var u=Object.getOwnPropertyNames;var d=Object.prototype.hasOwnProperty;var m=(e,t)=>{for(var n in t)r(e,n,{get:t[n],enumerable:!0})},a=(e,t,n,o)=>{if(t&&typeof t=="object"||typeof t=="function")for(let i of u(t))!d.call(e,i)&&i!==n&&r(e,i,{get:()=>t[i],enumerable:!(o=l(t,i))||o.enumerable});return e};var c=e=>a(r({},"__esModule",{value:!0}),e);var F={};m(F,{default:()=>h});function g(e){let t=e.toLowerCase();if(/black|heavy/.test(t))return"900";if(/extrabold|extra-bold/.test(t))return"800";if(/semibold|semi-bold|demibold/.test(t))return"600";if(/bold/.test(t))return"700";if(/medium/.test(t))return"500";if(/light/.test(t))return"300"}var y=/mono|code|menlo|courier|consolas/i,b={start(e){let t=String(e.setting("font"));e.ui.addTextTransform(n=>{let o=e.ui.flatStyle(n),i=typeof o.fontFamily=="string"?o.fontFamily:"";if(y.test(i))return n;let s={fontFamily:t==="System"?void 0:t},f=g(i);return f&&!o.fontWeight&&(s.fontWeight=f),Object.assign({},n,{style:[n.style,s]})})}},h=b;return c(F);})();
+// Custom Font: swaps Discord's font for one built into iOS.
+/** Discord's own font families encode weight in the name (e.g. "ggsans-Semibold"). */
+function weightFromFamily(family) {
+  const f = family.toLowerCase();
+  if (/black|heavy/.test(f))
+    return "900";
+  if (/extrabold|extra-bold/.test(f))
+    return "800";
+  if (/semibold|semi-bold|demibold/.test(f))
+    return "600";
+  if (/bold/.test(f))
+    return "700";
+  if (/medium/.test(f))
+    return "500";
+  if (/light/.test(f))
+    return "300";
+  return undefined;
+}
+const MONO = /mono|code|menlo|courier|consolas/i;
+
+const plugin = {
+  start(api) {
+    const font = String(api.setting("font"));
+    api.ui.addTextTransform((props) => {
+      const style = api.ui.flatStyle(props);
+      const family = typeof style.fontFamily === "string" ? style.fontFamily : "";
+      if (MONO.test(family))
+        return props;
+      const override = { fontFamily: font === "System" ? undefined : font };
+      const weight = weightFromFamily(family);
+      if (weight && !style.fontWeight)
+        override.fontWeight = weight;
+      return Object.assign({}, props, { style: [props.style, override] });
+    });
+  },
+};
+var __prismPlugin = { default: plugin };

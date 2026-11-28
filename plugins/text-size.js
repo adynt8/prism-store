@@ -1,1 +1,17 @@
-"use strict";var __prismPlugin=(()=>{var l=Object.defineProperty;var s=Object.getOwnPropertyDescriptor;var u=Object.getOwnPropertyNames;var f=Object.prototype.hasOwnProperty;var c=(e,t)=>{for(var i in t)l(e,i,{get:t[i],enumerable:!0})},g=(e,t,i,o)=>{if(t&&typeof t=="object"||typeof t=="function")for(let n of u(t))!f.call(e,n)&&n!==i&&l(e,n,{get:()=>t[n],enumerable:!(o=s(t,n))||o.enumerable});return e};var a=e=>g(l({},"__esModule",{value:!0}),e);var d={};c(d,{default:()=>m});var r=e=>Math.round(e*10)/10,y={start(e){let t=Number(e.setting("scale"))||1;e.ui.addTextTransform(i=>{let o=e.ui.flatStyle(i),n={};return n.fontSize=r((typeof o.fontSize=="number"?o.fontSize:14)*t),typeof o.lineHeight=="number"&&(n.lineHeight=r(o.lineHeight*t)),Object.assign({},i,{style:[i.style,n]})})}},m=y;return a(d);})();
+// Text Size: scales Discord's text.
+const round = (n) => Math.round(n * 10) / 10;
+
+const plugin = {
+  start(api) {
+    const scale = Number(api.setting("scale")) || 1;
+    api.ui.addTextTransform((props) => {
+      const style = api.ui.flatStyle(props);
+      const override = {};
+      override.fontSize = round((typeof style.fontSize === "number" ? style.fontSize : 14) * scale);
+      if (typeof style.lineHeight === "number")
+        override.lineHeight = round(style.lineHeight * scale);
+      return Object.assign({}, props, { style: [props.style, override] });
+    });
+  },
+};
+var __prismPlugin = { default: plugin };

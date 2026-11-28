@@ -1,1 +1,10 @@
-"use strict";var __prismPlugin=(()=>{var e=Object.defineProperty;var l=Object.getOwnPropertyDescriptor;var r=Object.getOwnPropertyNames;var g=Object.prototype.hasOwnProperty;var c=(i,t)=>{for(var n in t)e(i,n,{get:t[n],enumerable:!0})},u=(i,t,n,s)=>{if(t&&typeof t=="object"||typeof t=="function")for(let o of r(t))!g.call(i,o)&&o!==n&&e(i,o,{get:()=>t[o],enumerable:!(s=l(t,o))||s.enumerable});return i};var f=i=>u(e({},"__esModule",{value:!0}),i);var m={};c(m,{default:()=>d});var a={start(i){let t=String(i.setting("color"));i.ui.addTextTransform(n=>Object.assign({},n,{style:[{color:t},n.style]}))}},d=a;return f(m);})();
+// Text Tint: gives text with no colour of its own an accent colour.
+
+const plugin = {
+  start(api) {
+    const color = String(api.setting("color"));
+    // Ours goes first, so any colour the app sets explicitly still wins.
+    api.ui.addTextTransform((props) => Object.assign({}, props, { style: [{ color }, props.style] }));
+  },
+};
+var __prismPlugin = { default: plugin };

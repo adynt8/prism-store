@@ -1,1 +1,64 @@
-"use strict";var __prismPlugin=(()=>{var a=Object.defineProperty;var G=Object.getOwnPropertyDescriptor;var C=Object.getOwnPropertyNames;var x=Object.prototype.hasOwnProperty;var D=(e,t)=>{for(var o in t)a(e,o,{get:t[o],enumerable:!0})},M=(e,t,o,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let r of C(t))!x.call(e,r)&&r!==o&&a(e,r,{get:()=>t[r],enumerable:!(i=G(t,r))||i.enumerable});return e};var j=e=>M(a({},"__esModule",{value:!0}),e);var T={};D(T,{default:()=>P});function S(e){return String(Math.round(e)).replace(/\B(?=(\d{3})+(?!\d))/g,",")}var O={start(e){let{metro:t,filters:o}=e,i=String(e.setting("show")),r=n=>t.find(o.byStoreName(n));if(e.setting("chatHeader")&&e.ui.show("chat-header-member-count"),i==="off")return;let s="",d="",b=0,w=()=>{let n=Date.now();if(!(n-b<500)){b=n,s="",d="";try{let u=r("SelectedGuildStore"),y=r("GuildStore"),f=r("GuildMemberCountStore"),c=u&&u.getGuildId(),g=c&&y&&y.getGuild(c);if(!g||!f||typeof g.name!="string")return;let m=f.getMemberCount(c),h=f.getOnlineCount(c),l=[];if(i!=="members"&&typeof h=="number"&&h>0&&l.push(S(h)+" online"),i!=="online"&&typeof m=="number"&&m>0&&l.push(S(m)),!l.length)return;s=g.name,d="  \xB7  "+l.join(" / ")}catch(u){e.logger.warn("Could not read counts:",u)}}};e.ui.addTextTransform(n=>typeof n.children!="string"||(w(),!s||n.children!==s)?n:Object.assign({},n,{children:s+d}))}},P=O;return j(T);})();
+// Member Count: appends a server's counts to its name wherever the name is
+// drawn as text, and switches on Discord's own count in the chat header.
+// Display only: reads what Discord's stores already hold.
+function group(n) {
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+const plugin = {
+  start(api) {
+    const { metro, filters } = api;
+    const show = String(api.setting("show"));
+    const store = (name) => metro.find(filters.byStoreName(name));
+    if (api.setting("chatHeader")) {
+      api.ui.show("chat-header-member-count");
+    }
+    if (show === "off")
+      return;
+    // The selected server's name and suffix, refreshed at most twice a second
+    // (this is consulted for every piece of text Discord draws).
+    let name = "";
+    let suffix = "";
+    let checked = 0;
+    const refresh = () => {
+      const now = Date.now();
+      if (now - checked < 500)
+        return;
+      checked = now;
+      name = "";
+      suffix = "";
+      try {
+        const selected = store("SelectedGuildStore");
+        const guilds = store("GuildStore");
+        const counts = store("GuildMemberCountStore");
+        const id = selected && selected.getGuildId();
+        const guild = id && guilds && guilds.getGuild(id);
+        if (!guild || !counts || typeof guild.name !== "string")
+          return;
+        const members = counts.getMemberCount(id);
+        const online = counts.getOnlineCount(id);
+        const parts = [];
+        if (show !== "members" && typeof online === "number" && online > 0)
+          parts.push(group(online) + " online");
+        if (show !== "online" && typeof members === "number" && members > 0)
+          parts.push(group(members));
+        if (!parts.length)
+          return;
+        name = guild.name;
+        suffix = "  ·  " + parts.join(" / ");
+      }
+      catch (e) {
+        api.logger.warn("Could not read counts:", e);
+      }
+    };
+    api.ui.addTextTransform((props) => {
+      if (typeof props.children !== "string")
+        return props;
+      refresh();
+      if (!name || props.children !== name)
+        return props;
+      return Object.assign({}, props, { children: name + suffix });
+    });
+  },
+};
+var __prismPlugin = { default: plugin };
