@@ -50,10 +50,21 @@ plugin before it's merged.
 
 ## How it's served
 
-Phones read `plugins/index.json` and `themes/index.json` from this
-repository's `main` branch. Both are rebuilt by a workflow whenever a file in
-those folders changes (`tools/build-index.mjs`), so don't edit them by hand.
-The same script runs on pull requests and says what's wrong with a file.
+Phones don't read this repository directly. Every 20 minutes the Sign store
+workflow in Prism's private repository checks this one (the same code check
+as on pull requests), rebuilds the indexes, records the SHA-256 of every
+plugin's code, applies Prism's block list, signs the result and publishes it
+as `store/store.json` in `adynt8/prism-builds`. Installs only trust that
+signed list:
+
+- a plugin's code is refused unless it matches the code that was here when
+  the list was signed, so a merged change reaches phones only through a new
+  signed list;
+- anything on the block list is turned off on every install.
+
+The indexes here (`plugins/index.json`, `themes/index.json`) are still rebuilt
+by a workflow whenever a file changes; don't edit them by hand. The same
+script runs on pull requests and says what's wrong with a file.
 
 Plugins are plain JavaScript, one file each, with no build step. Write
 without `class`, `async`/`await` or `import`.
