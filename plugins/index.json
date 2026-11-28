@@ -65,7 +65,7 @@
       },
       {
         "title": "Nothing leaves your device",
-        "detail": "Its code has no way to connect to the internet."
+        "detail": "Its code doesn't connect to the internet, and Prism turns it off if it ever tries."
       }
     ]
   },
@@ -291,7 +291,7 @@
       },
       {
         "title": "Nothing leaves your device",
-        "detail": "Its code has no way to connect to the internet."
+        "detail": "Its code doesn't connect to the internet, and Prism turns it off if it ever tries."
       }
     ]
   },
@@ -335,7 +335,7 @@
       },
       {
         "title": "Nothing leaves your device",
-        "detail": "Its code has no way to connect to the internet."
+        "detail": "Its code doesn't connect to the internet, and Prism turns it off if it ever tries."
       }
     ]
   },
@@ -393,7 +393,7 @@
       },
       {
         "title": "Nothing leaves your device",
-        "detail": "Its code has no way to connect to the internet."
+        "detail": "Its code doesn't connect to the internet, and Prism turns it off if it ever tries."
       }
     ]
   },
@@ -455,7 +455,7 @@
       },
       {
         "title": "Nothing leaves your device",
-        "detail": "Its code has no way to connect to the internet."
+        "detail": "Its code doesn't connect to the internet, and Prism turns it off if it ever tries."
       }
     ]
   }

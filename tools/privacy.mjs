@@ -141,6 +141,6 @@ export function privacyFor(manifest, code) {
   }
 
   if (/\bstorage\b/.test(src)) add("Saves its own data on your device", "Only its own, and it's removed with the plugin.");
-  add("Nothing leaves your device", "Its code has no way to connect to the internet.");
+  add("Nothing leaves your device", "Its code doesn't connect to the internet, and Prism turns it off if it ever tries.");
   return { labels, problems };
 }
