@@ -9,6 +9,15 @@ This is the only copy of each one, and where pull requests go. To add your
 own, add your files to the right folder and open a pull request; the two
 READMEs above say what the files look like.
 
+## Two ways in
+
+- **Themes from an account.** Make a theme in Prism's designer or on the
+  site's account page and press Publish. A reviewer looks at it, and once
+  approved it is copied into `themes/` here automatically (the
+  "Community themes" workflow, about every half hour). Don't edit those files
+  by hand; `tools/community-themes.json` lists which they are.
+- **Pull requests.** Plugins, and themes if you prefer, by adding files here.
+
 ## What gets accepted
 
 Every plugin is read before it's merged. A plugin:

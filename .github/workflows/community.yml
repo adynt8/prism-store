@@ -1,0 +1,31 @@
+name: Community themes
+
+# Brings in themes that were sent from Prism accounts and approved.
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: community-themes
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/sync-community.mjs
+      - run: node tools/build-index.mjs
+      - name: Commit if anything changed
+        run: |
+          if [ -n "$(git status --porcelain themes tools/community-themes.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add themes tools/community-themes.json
+            git commit -m "Sync community themes"
+            git push
+          fi
