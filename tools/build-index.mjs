@@ -3,6 +3,7 @@
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { privacyFor } from "./privacy.mjs";
 
 const dir = "plugins";
 const ID = /^[A-Za-z0-9._-]{1,64}$/;
@@ -43,6 +44,10 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "
   const entry = { ...manifest };
   if (hasCode) entry.main = id + ".js";
   else delete entry.main;
+  // Privacy labels are worked out from the plugin, never taken from the author.
+  const privacy = privacyFor(manifest, hasCode ? readFileSync(join(dir, id + ".js"), "utf8") : "");
+  privacy.problems.forEach((why) => fail(why));
+  entry.privacy = privacy.labels;
   index.push(entry);
 }
 

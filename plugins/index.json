@@ -53,7 +53,21 @@
     "platforms": [
       "ios"
     ],
-    "main": "custom-font.js"
+    "main": "custom-font.js",
+    "privacy": [
+      {
+        "title": "Runs code",
+        "detail": "A script, read by a reviewer before it was listed."
+      },
+      {
+        "title": "Changes how text looks",
+        "detail": "It doesn't read what the text says."
+      },
+      {
+        "title": "Nothing leaves your device",
+        "detail": "Its code has no way to connect to the internet."
+      }
+    ]
   },
   {
     "id": "declutter",
@@ -196,6 +210,20 @@
         "hide": "chat-nudges",
         "when": "nudges"
       }
+    ],
+    "privacy": [
+      {
+        "title": "No code",
+        "detail": "It's a list of instructions that Prism carries out. It can't run anything of its own."
+      },
+      {
+        "title": "Hides or shows parts of Discord",
+        "detail": "Only parts Prism has a name for, and only on your screen."
+      },
+      {
+        "title": "Nothing leaves your device",
+        "detail": "It has no way to connect to the internet or read your account."
+      }
     ]
   },
   {
@@ -243,7 +271,29 @@
     "platforms": [
       "ios"
     ],
-    "main": "member-count.js"
+    "main": "member-count.js",
+    "privacy": [
+      {
+        "title": "Runs code",
+        "detail": "A script, read by a reviewer before it was listed."
+      },
+      {
+        "title": "Hides or shows parts of Discord",
+        "detail": "Only on your screen."
+      },
+      {
+        "title": "Reads text on your screen",
+        "detail": "To find the text it changes. What it reads stays on your device."
+      },
+      {
+        "title": "Reads from Discord: which server you're looking at, server names, server member counts",
+        "detail": "It stays on your device."
+      },
+      {
+        "title": "Nothing leaves your device",
+        "detail": "Its code has no way to connect to the internet."
+      }
+    ]
   },
   {
     "id": "read-all",
@@ -265,7 +315,29 @@
     "platforms": [
       "ios"
     ],
-    "main": "read-all.js"
+    "main": "read-all.js",
+    "privacy": [
+      {
+        "title": "Runs code",
+        "detail": "A script, read by a reviewer before it was listed."
+      },
+      {
+        "title": "Reads from Discord: which channels are unread",
+        "detail": "It stays on your device."
+      },
+      {
+        "title": "Looks inside Discord for a part it needs",
+        "detail": "With its own search, which the reviewer checked."
+      },
+      {
+        "title": "Acts only when you press its button: Mark everything as read",
+        "detail": "It asks Discord to do something you could do by hand. It never runs on its own."
+      },
+      {
+        "title": "Nothing leaves your device",
+        "detail": "Its code has no way to connect to the internet."
+      }
+    ]
   },
   {
     "id": "text-size",
@@ -309,7 +381,21 @@
     "platforms": [
       "ios"
     ],
-    "main": "text-size.js"
+    "main": "text-size.js",
+    "privacy": [
+      {
+        "title": "Runs code",
+        "detail": "A script, read by a reviewer before it was listed."
+      },
+      {
+        "title": "Changes how text looks",
+        "detail": "It doesn't read what the text says."
+      },
+      {
+        "title": "Nothing leaves your device",
+        "detail": "Its code has no way to connect to the internet."
+      }
+    ]
   },
   {
     "id": "text-tint",
@@ -357,6 +443,20 @@
     "platforms": [
       "ios"
     ],
-    "main": "text-tint.js"
+    "main": "text-tint.js",
+    "privacy": [
+      {
+        "title": "Runs code",
+        "detail": "A script, read by a reviewer before it was listed."
+      },
+      {
+        "title": "Changes how text looks",
+        "detail": "It doesn't read what the text says."
+      },
+      {
+        "title": "Nothing leaves your device",
+        "detail": "Its code has no way to connect to the internet."
+      }
+    ]
   }
 ]

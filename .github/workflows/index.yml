@@ -3,9 +3,9 @@ name: Store index
 on:
   push:
     branches: [main]
-    paths: ["plugins/**", "themes/**", "tools/build-index.mjs"]
+    paths: ["plugins/**", "themes/**", "tools/**"]
   pull_request:
-    paths: ["plugins/**", "themes/**", "tools/build-index.mjs"]
+    paths: ["plugins/**", "themes/**", "tools/**"]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: node tools/test-privacy.mjs
       - run: node tools/build-index.mjs
       - name: Commit index.json if it changed
         if: github.event_name != 'pull_request'

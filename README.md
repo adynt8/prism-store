@@ -30,6 +30,24 @@ Every plugin is read before it's merged. A plugin:
 
 Themes are only colours, so the only test is whether they look right.
 
+## Privacy labels
+
+Every plugin is listed with a short, plain description of what it does and
+what it can see: "No code", "Reads text on your screen", "Acts only when you
+press its button", "Nothing leaves your device", and so on. People see these
+before they install.
+
+The labels are worked out from the plugin's own files when the index is
+built (`tools/privacy.mjs`). Authors don't write them and can't change them.
+The same check refuses a plugin whose code does something listed plugins may
+not do: connecting to the internet, building code at runtime, reaching
+outside the plugin API, encoded text, or anything mentioning tokens or
+passwords. It says which, on the pull request.
+
+This is a reading of the code, not a sandbox. It tells a reviewer and a user
+what to expect and catches the obvious; a reviewer still reads every code
+plugin before it's merged.
+
 ## How it's served
 
 Phones read `plugins/index.json` and `themes/index.json` from this
