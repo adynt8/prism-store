@@ -75,6 +75,12 @@ if (existsSync("themes")) {
     for (const [name, value] of Object.entries(theme.tokens || {})) {
       if (!/^[A-Z0-9_]+$/.test(name) || !HEX_ALPHA.test(value)) fail(`tokens.${name} must be a colour like "#1e1e2e" or "#1e1e2e80"`);
     }
+    if (theme.background !== undefined) {
+      const b = theme.background || {};
+      if (typeof b.url !== "string" || !/^https:\/\/\S{4,500}$/.test(b.url)) fail('background.url must be an https address of a picture');
+      if (b.blur !== undefined && !(typeof b.blur === "number" && b.blur >= 0 && b.blur <= 20)) fail("background.blur must be a number from 0 to 20");
+      if (b.dim !== undefined && !(typeof b.dim === "number" && b.dim >= 0 && b.dim <= 0.9)) fail("background.dim must be a number from 0 to 0.9");
+    }
     themes.push(theme);
   }
 }

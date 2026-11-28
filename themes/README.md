@@ -63,3 +63,26 @@ tapping Export diagnostics in Prism.
 ```json
 "tokens": { "PANEL_BG": "#101018", "MENTION_BACKGROUND": "#cba6f74d" }
 ```
+
+## A background picture (optional)
+
+To put a picture behind the chat, add `background`:
+
+```json
+"background": { "url": "https://example.com/harbour.jpg", "blur": 6, "dim": 0.5 }
+```
+
+- `url` must start with `https://`. The picture is loaded from there every
+  time, so host it somewhere that will stay up.
+- `blur` goes from 0 (sharp) to 20.
+- `dim` goes from 0 to 0.9: how much of the theme's `bg` colour is laid over
+  the picture so messages stay readable. 0.5 is a good start.
+
+Backgrounds show on iPhone. Use a picture you have the right to share.
+
+## Making one on the phone
+
+Prism has a theme designer: Settings → Prism → Themes → **New theme**. Pick
+the colours, add a picture if you like, and use **Export as a file**. The
+file lands in the Prism folder under `my-themes/`, ready to add here once
+you've put your name in `authors`.
