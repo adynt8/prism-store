@@ -2,7 +2,7 @@
   "id": "member-count",
   "name": "Member Count",
   "description": "Shows a server's online and total member counts next to its name.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "authors": [
     "Prism"
   ],
@@ -39,6 +39,9 @@
       "type": "switch",
       "default": true
     }
+  ],
+  "platforms": [
+    "ios"
   ],
   "main": "member-count.js"
 }

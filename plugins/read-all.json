@@ -15,5 +15,8 @@
       "type": "action"
     }
   ],
+  "platforms": [
+    "ios"
+  ],
   "main": "read-all.js"
 }

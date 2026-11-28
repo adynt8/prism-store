@@ -26,8 +26,14 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "
   if (typeof manifest.name !== "string" || !manifest.name) fail('needs a "name"');
   if (!Array.isArray(manifest.authors) || !manifest.authors.length) fail('needs "authors": ["who made it"]');
   if (typeof manifest.version !== "string") fail('needs a "version", e.g. "1.0.0"');
-  if (!existsSync(join(dir, id + ".js"))) fail(`plugins/${id}.js is missing`);
-  index.push({ ...manifest, main: id + ".js" });
+  // A plugin is code (a .js file), rules in the manifest, or both.
+  const hasCode = existsSync(join(dir, id + ".js"));
+  const hasRules = Array.isArray(manifest.rules) && manifest.rules.length > 0;
+  if (!hasCode && !hasRules) fail(`needs plugins/${id}.js or a "rules" list`);
+  const entry = { ...manifest };
+  if (hasCode) entry.main = id + ".js";
+  else delete entry.main;
+  index.push(entry);
 }
 
 // Themes: one JSON file each, colours as #rrggbb.

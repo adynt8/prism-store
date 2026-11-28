@@ -1,8 +1,8 @@
 {
   "id": "declutter",
   "name": "Declutter",
-  "description": "Hides extras you may not want: the gift button, nameplates, avatar decorations, profile effects and server tags.",
-  "version": "1.0.0",
+  "description": "Hides extras you may not want: the gift button, nameplates, avatar decorations, profile effects, server tags and the typing line.",
+  "version": "2.0.0",
   "authors": [
     "Prism"
   ],
@@ -41,7 +41,39 @@
       "description": "The small server badges next to names",
       "type": "switch",
       "default": false
+    },
+    {
+      "key": "typing",
+      "label": "Hide the typing line",
+      "description": "\"Someone is typing\" above the message box",
+      "type": "switch",
+      "default": false
     }
   ],
-  "main": "declutter.js"
+  "rules": [
+    {
+      "hide": "gift-button",
+      "when": "gift"
+    },
+    {
+      "hide": "nameplates",
+      "when": "nameplates"
+    },
+    {
+      "hide": "avatar-decorations",
+      "when": "decorations"
+    },
+    {
+      "hide": "profile-effects",
+      "when": "effects"
+    },
+    {
+      "hide": "server-tags",
+      "when": "tags"
+    },
+    {
+      "hide": "typing-indicator",
+      "when": "typing"
+    }
+  ]
 }

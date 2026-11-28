@@ -49,5 +49,8 @@
       ]
     }
   ],
+  "platforms": [
+    "ios"
+  ],
   "main": "custom-font.js"
 }

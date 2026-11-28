@@ -37,5 +37,8 @@
       ]
     }
   ],
+  "platforms": [
+    "ios"
+  ],
   "main": "text-size.js"
 }
