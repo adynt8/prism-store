@@ -1,8 +1,8 @@
 {
   "id": "declutter",
   "name": "Declutter",
-  "description": "Hides extras you may not want: the gift button, nameplates, avatar decorations, profile effects, server tags and the typing line.",
-  "version": "2.0.0",
+  "description": "Hides extras you may not want: the gift button, nameplates, avatar decorations, profile effects, server tags, the typing line, Nitro offers, the shop button and pop-up tips.",
+  "version": "2.1.0",
   "authors": [
     "Prism"
   ],
@@ -48,6 +48,46 @@
       "description": "\"Someone is typing\" above the message box",
       "type": "switch",
       "default": false
+    },
+    {
+      "key": "upsells",
+      "label": "Hide Nitro offers",
+      "description": "On your profile and in settings",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "key": "shop",
+      "label": "Hide the shop button",
+      "description": "On your own profile tab",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "key": "orbs",
+      "label": "Hide the Orbs balance",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "key": "tips",
+      "label": "Hide pop-up tips",
+      "description": "The bubbles that point at new features",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "key": "newBadges",
+      "label": "Hide \"NEW\" labels",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "key": "nudges",
+      "label": "Hide chat banners",
+      "description": "Suggestions above the message box",
+      "type": "switch",
+      "default": false
     }
   ],
   "rules": [
@@ -74,6 +114,30 @@
     {
       "hide": "typing-indicator",
       "when": "typing"
+    },
+    {
+      "hide": "nitro-upsells",
+      "when": "upsells"
+    },
+    {
+      "hide": "shop-button",
+      "when": "shop"
+    },
+    {
+      "hide": "orbs-balance",
+      "when": "orbs"
+    },
+    {
+      "hide": "tips",
+      "when": "tips"
+    },
+    {
+      "hide": "new-badges",
+      "when": "newBadges"
+    },
+    {
+      "hide": "chat-nudges",
+      "when": "nudges"
     }
   ]
 }
