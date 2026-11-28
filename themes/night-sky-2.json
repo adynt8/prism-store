@@ -1,0 +1,20 @@
+{
+  "id": "night-sky-2",
+  "name": "Night Sky",
+  "version": "2026.11.28.0720",
+  "authors": [
+    "moonscraped"
+  ],
+  "palette": {
+    "bg": "#11053b",
+    "secondary": "#1f1d2e",
+    "tertiary": "#14121f",
+    "floating": "#26233a",
+    "raised": "#26233a",
+    "text": "#e0def4",
+    "muted": "#908caa",
+    "accent": "#c4a7e7",
+    "link": "#7a65ff",
+    "border": "#2a2740"
+  }
+}
