@@ -28,7 +28,7 @@ const FORBIDDEN = [
   [/["'`]\s*\+\s*["'`]/, "joins pieces of text into one, which can hide a name (write it whole)"],
   [/\bhttps?:\/\/|["'`]\/\/|\bwss?:\/\//i, "contains a web address"],
   [/\bprefetch\b|\bgetSize\b|\bqueryCache\b|\bWebView\b|\bShare\b/, "can load something from an address"],
-  [/\bstackTraceLimit\b|\bprepareStackTrace\b|\bcaptureStackTrace\b|__prismGuard/, "interferes with Prism's guard"],
+  [/\bstackTraceLimit\b|\bprepareStackTrace\b|\bcaptureStackTrace\b|__prismGuard/, "interferes with Pillar's guard"],
   [/\bimport\s*\(/, "loads more code (import)"],
   [/\brequire\s*\(/, "loads more code (require)"],
   [/\bglobalThis\b|\bwindow\b|\bglobal\b|\bself\b/, "reaches outside the plugin API (global object)"],
@@ -38,7 +38,7 @@ const FORBIDDEN = [
   [/\bpassword\b|\bcredential/i, "mentions passwords or credentials"],
   [/\batob\s*\(|\bbtoa\s*\(|\\x[0-9a-f]{2}|\\u00[0-9a-f]{2}/i, "contains encoded text (it must be readable)"],
   [/\bAsyncStorage\b|\bMMKV\b|\bSecureStore\b|\bKeychain\b/i, "reads the app's own storage"],
-  [/\bprism\s*\.\s*(plugins|themes|account|store|metro|patcher|prefs|targets|health|storage|filters|experiments)\b/, "reaches Prism itself (use the api object)"],
+  [/\bprism\s*\.\s*(plugins|themes|account|store|metro|patcher|prefs|targets|health|storage|filters|experiments)\b/, "reaches Pillar itself (use the api object)"],
 ];
 
 /** What each of Discord's data stores holds, in plain words. */
@@ -73,8 +73,8 @@ export function privacyFor(manifest, code) {
   const styles = rules.some((r) => r && r.textStyle);
 
   if (!code) {
-    add("No code", "It's a list of instructions that Prism carries out. It can't run anything of its own.");
-    if (hides) add("Hides or shows parts of Discord", "Only parts Prism has a name for, and only on your screen.");
+    add("No code", "It's a list of instructions that Pillar carries out. It can't run anything of its own.");
+    if (hides) add("Hides or shows parts of Discord", "Only parts Pillar has a name for, and only on your screen.");
     if (styles) add("Changes how text looks", "It doesn't read what the text says.");
     add("Nothing leaves your device", "It has no way to connect to the internet or read your account.");
     return { labels, problems };
@@ -150,6 +150,6 @@ export function privacyFor(manifest, code) {
   }
 
   if (/\bstorage\b/.test(src)) add("Saves its own data on your device", "Only its own, and it's removed with the plugin.");
-  add("Nothing leaves your device", "Its code doesn't connect to the internet, and Prism turns it off if it ever tries.");
+  add("Nothing leaves your device", "Its code doesn't connect to the internet, and Pillar turns it off if it ever tries.");
   return { labels, problems };
 }

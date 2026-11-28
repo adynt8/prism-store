@@ -1,6 +1,6 @@
 # prism-store
 
-The plugins and themes that show up inside Prism.
+The plugins and themes that show up inside Pillar.
 
 - [`plugins/`](plugins/README.md): everything listed under **Browse plugins**.
 - [`themes/`](themes/README.md): everything in the **Themes** list.
@@ -11,7 +11,7 @@ READMEs above say what the files look like.
 
 ## Two ways in
 
-- **Themes from an account.** Make a theme in Prism's designer or on the
+- **Themes from an account.** Make a theme in Pillar's designer or on the
   site's account page and press Publish. A reviewer looks at it, and once
   approved it is copied into `themes/` here automatically (the
   "Community themes" workflow, about every half hour). Don't edit those files
@@ -51,9 +51,9 @@ plugin before it's merged.
 ## How it's served
 
 Phones don't read this repository directly. Every 20 minutes the Sign store
-workflow in Prism's private repository checks this one (the same code check
+workflow in Pillar's private repository checks this one (the same code check
 as on pull requests), rebuilds the indexes, records the SHA-256 of every
-plugin's code, applies Prism's block list, signs the result and publishes it
+plugin's code, applies Pillar's block list, signs the result and publishes it
 as `store/store.json` in `adynt8/prism-builds`. Installs only trust that
 signed list:
 

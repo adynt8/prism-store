@@ -1,6 +1,6 @@
-# Prism themes
+# Pillar themes
 
-Every theme in this folder shows up in Prism's **Themes** screen. A theme is
+Every theme in this folder shows up in Pillar's **Themes** screen. A theme is
 one JSON file of colours; there's no code in it.
 
 ## Adding a theme
@@ -58,7 +58,7 @@ Status colours, warnings, Nitro colours and badges are left as Discord's.
 
 To set one of Discord's colour names directly, add `tokens`. Values are
 `#rrggbb` or `#rrggbbaa`. The names are in `Prism/debug/colors.json` after
-tapping Export diagnostics in Prism.
+tapping Export diagnostics in Pillar.
 
 ```json
 "tokens": { "PANEL_BG": "#101018", "MENTION_BACKGROUND": "#cba6f74d" }
@@ -82,7 +82,7 @@ Backgrounds show on iPhone. Use a picture you have the right to share.
 
 ## Making one on the phone
 
-Prism has a theme designer: Settings → Prism → Themes → **New theme**. Pick
+Pillar has a theme designer: Settings → Prism → Themes → **New theme**. Pick
 the colours, add a picture if you like, and use **Export as a file**. The
 file lands in the Prism folder under `my-themes/`, ready to add here once
 you've put your name in `authors`.

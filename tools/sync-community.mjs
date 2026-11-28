@@ -1,4 +1,4 @@
-// Copies themes that were sent in from Prism accounts and approved into
+// Copies themes that were sent in from Pillar accounts and approved into
 // themes/, and removes ones that were withdrawn or taken down. Run on a
 // schedule by .github/workflows/community.yml; build-index.mjs runs after it
 // and has the final say on whether each file is a valid theme.

@@ -1,6 +1,6 @@
 name: Community themes
 
-# Brings in themes that were sent from Prism accounts and approved.
+# Brings in themes that were sent from Pillar accounts and approved.
 on:
   schedule:
     - cron: "17,47 * * * *"

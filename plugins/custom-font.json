@@ -4,7 +4,7 @@
   "description": "Replaces Discord's font with one built into your device. Code stays monospaced.",
   "version": "1.0.1",
   "authors": [
-    "Prism"
+    "Pillar"
   ],
   "note": "Changes Discord's React Native text. On iOS, chat messages are drawn natively and may not change.",
   "settings": [

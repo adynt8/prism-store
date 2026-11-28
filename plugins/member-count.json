@@ -4,7 +4,7 @@
   "description": "Shows a server's online and total member counts next to its name.",
   "version": "1.1.0",
   "authors": [
-    "Prism"
+    "Pillar"
   ],
   "note": "Counts come from what Discord has already loaded, so the online number can take a moment to appear after opening a server.",
   "settings": [

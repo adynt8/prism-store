@@ -1,9 +1,9 @@
 // Read All: marks every unread channel as read when its button is tapped.
-// Prism does the marking, with Discord's own "Mark as read" action; this
+// Pillar does the marking, with Discord's own "Mark as read" action; this
 // plugin only asks for it, and can only ask right after you press the button.
 function markAll(api) {
   if (!api.discord || !api.discord.markAllRead) {
-    return api.ui.alert("Read All", "This needs a newer Prism. Close Discord fully, open it again, and try once more.");
+    return api.ui.alert("Read All", "This needs a newer Pillar. Close Discord fully, open it again, and try once more.");
   }
   return api.discord.markAllRead().then(
     (result) => {

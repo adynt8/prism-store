@@ -5,7 +5,7 @@
     "description": "Palette by Catppuccin (MIT).",
     "version": "1.0.0",
     "authors": [
-      "Prism"
+      "Pillar"
     ],
     "palette": {
       "bg": "#1e1e2e",
@@ -26,7 +26,7 @@
     "description": "Palette by Dracula Theme (MIT).",
     "version": "1.0.0",
     "authors": [
-      "Prism"
+      "Pillar"
     ],
     "palette": {
       "bg": "#282a36",
@@ -47,7 +47,7 @@
     "description": "Pure black, for OLED screens.",
     "version": "1.0.0",
     "authors": [
-      "Prism"
+      "Pillar"
     ],
     "palette": {
       "bg": "#000000",
@@ -88,7 +88,7 @@
     "description": "Palette by Arctic Ice Studio (MIT).",
     "version": "1.0.0",
     "authors": [
-      "Prism"
+      "Pillar"
     ],
     "palette": {
       "bg": "#2e3440",
@@ -109,7 +109,7 @@
     "description": "Palette by Rosé Pine (MIT).",
     "version": "1.0.0",
     "authors": [
-      "Prism"
+      "Pillar"
     ],
     "palette": {
       "bg": "#191724",

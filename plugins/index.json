@@ -5,7 +5,7 @@
     "description": "Replaces Discord's font with one built into your device. Code stays monospaced.",
     "version": "1.0.1",
     "authors": [
-      "Prism"
+      "Pillar"
     ],
     "note": "Changes Discord's React Native text. On iOS, chat messages are drawn natively and may not change.",
     "settings": [
@@ -73,7 +73,7 @@
       },
       {
         "title": "Nothing leaves your device",
-        "detail": "Its code doesn't connect to the internet, and Prism turns it off if it ever tries."
+        "detail": "Its code doesn't connect to the internet, and Pillar turns it off if it ever tries."
       }
     ]
   },
@@ -83,7 +83,7 @@
     "description": "Hides extras you may not want: the gift button, nameplates, avatar decorations, profile effects, server tags, the typing line, Nitro offers, the shop button and pop-up tips.",
     "version": "2.1.0",
     "authors": [
-      "Prism"
+      "Pillar"
     ],
     "note": "Only hides things on your own screen. Screens already open update when you reopen them.",
     "settings": [
@@ -222,11 +222,11 @@
     "privacy": [
       {
         "title": "No code",
-        "detail": "It's a list of instructions that Prism carries out. It can't run anything of its own."
+        "detail": "It's a list of instructions that Pillar carries out. It can't run anything of its own."
       },
       {
         "title": "Hides or shows parts of Discord",
-        "detail": "Only parts Prism has a name for, and only on your screen."
+        "detail": "Only parts Pillar has a name for, and only on your screen."
       },
       {
         "title": "Nothing leaves your device",
@@ -240,7 +240,7 @@
     "description": "Shows a server's online and total member counts next to its name.",
     "version": "1.1.0",
     "authors": [
-      "Prism"
+      "Pillar"
     ],
     "note": "Counts come from what Discord has already loaded, so the online number can take a moment to appear after opening a server.",
     "settings": [
@@ -299,7 +299,7 @@
       },
       {
         "title": "Nothing leaves your device",
-        "detail": "Its code doesn't connect to the internet, and Prism turns it off if it ever tries."
+        "detail": "Its code doesn't connect to the internet, and Pillar turns it off if it ever tries."
       }
     ]
   },
@@ -309,7 +309,7 @@
     "description": "One button to mark every unread channel and DM as read.",
     "version": "1.1.1",
     "authors": [
-      "Prism"
+      "Pillar"
     ],
     "note": "This tells Discord you've read everything, and it can't be undone. It only runs when you tap the button.",
     "settings": [
@@ -340,7 +340,7 @@
       },
       {
         "title": "Nothing leaves your device",
-        "detail": "Its code doesn't connect to the internet, and Prism turns it off if it ever tries."
+        "detail": "Its code doesn't connect to the internet, and Pillar turns it off if it ever tries."
       }
     ]
   },
@@ -350,7 +350,7 @@
     "description": "Scales Discord's text up or down.",
     "version": "1.0.1",
     "authors": [
-      "Prism"
+      "Pillar"
     ],
     "note": "Changes Discord's React Native text. On iOS, chat messages are drawn natively and may not change.",
     "settings": [
@@ -406,7 +406,7 @@
       },
       {
         "title": "Nothing leaves your device",
-        "detail": "Its code doesn't connect to the internet, and Prism turns it off if it ever tries."
+        "detail": "Its code doesn't connect to the internet, and Pillar turns it off if it ever tries."
       }
     ]
   },
@@ -416,7 +416,7 @@
     "description": "Gives text that has no colour of its own an accent colour.",
     "version": "1.0.1",
     "authors": [
-      "Prism"
+      "Pillar"
     ],
     "note": "Changes Discord's React Native text. On iOS, chat messages are drawn natively and may not change.",
     "settings": [
@@ -476,7 +476,7 @@
       },
       {
         "title": "Nothing leaves your device",
-        "detail": "Its code doesn't connect to the internet, and Prism turns it off if it ever tries."
+        "detail": "Its code doesn't connect to the internet, and Pillar turns it off if it ever tries."
       }
     ]
   }

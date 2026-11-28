@@ -48,7 +48,7 @@ refused('atob("aGk=");', /encoded/);
 refused("api.metro.find(api.filters.byStoreName(name));", /can't be checked/);
 refused('api.metro.find(api.filters.byStoreName("SecretStore"));', /no plain description/);
 refused("d.dispatch({ type: 'X' });", /without a button/);
-refused("prism.plugins.installPlugin('x');", /Prism itself/);
+refused("prism.plugins.installPlugin('x');", /Pillar itself/);
 // Ways round the plain checks above.
 refused("var f = fetch; f(u);", /internet/);
 refused('(0, eval)("1");', /runtime/);

@@ -4,7 +4,7 @@
   "description": "Scales Discord's text up or down.",
   "version": "1.0.1",
   "authors": [
-    "Prism"
+    "Pillar"
   ],
   "note": "Changes Discord's React Native text. On iOS, chat messages are drawn natively and may not change.",
   "settings": [

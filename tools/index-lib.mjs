@@ -1,8 +1,8 @@
 // Works out the store's plugin and theme lists from the files in a checkout.
 //
-// Used here by build-index.mjs, and by Prism's signing step, which keeps its
+// Used here by build-index.mjs, and by Pillar's signing step, which keeps its
 // own copy of this file and of privacy.mjs: the signed list that installs
-// trust is always built with Prism's copy, never by running code from this
+// trust is always built with Pillar's copy, never by running code from this
 // repository.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -16,7 +16,7 @@ const HEX_ALPHA = /^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/;
 const PALETTE = ["bg", "secondary", "tertiary", "floating", "raised", "text", "muted", "accent", "link", "border"];
 const MAX_CODE = 200 * 1024;
 const DESKTOP_RULE_KEYS = ["hide", "when", "font", "textScale", "textColor"];
-/** Things Prism itself carries out when a plugin's button is pressed. */
+/** Things Pillar itself carries out when a plugin's button is pressed. */
 const PRISM_ACTIONS = ["markAllRead"];
 
 /**

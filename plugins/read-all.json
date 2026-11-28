@@ -4,7 +4,7 @@
   "description": "One button to mark every unread channel and DM as read.",
   "version": "1.1.1",
   "authors": [
-    "Prism"
+    "Pillar"
   ],
   "note": "This tells Discord you've read everything, and it can't be undone. It only runs when you tap the button.",
   "settings": [

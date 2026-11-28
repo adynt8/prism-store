@@ -4,7 +4,7 @@
   "description": "Hides extras you may not want: the gift button, nameplates, avatar decorations, profile effects, server tags, the typing line, Nitro offers, the shop button and pop-up tips.",
   "version": "2.1.0",
   "authors": [
-    "Prism"
+    "Pillar"
   ],
   "note": "Only hides things on your own screen. Screens already open update when you reopen them.",
   "settings": [

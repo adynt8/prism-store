@@ -1,13 +1,13 @@
-# Prism plugins
+# Pillar plugins
 
-Everything in this folder shows up in Prism's **Browse plugins** screen.
+Everything in this folder shows up in Pillar's **Browse plugins** screen.
 
-The full guide and API reference are on the Prism site (source in
+The full guide and API reference are on the Pillar site (source in
 `adynt8/prism-site`: `guide.html` and `api.html`). In short, there are two kinds of plugin:
 
 - **Rules plugins** are one `.json` file with a `"rules"` list (hide, show or
   restyle named parts of Discord). No code, and they work on every platform
-  Prism supports.
+  Pillar supports.
 - **Code plugins** add a `.js` file beside the `.json`, and are written for
   one platform.
 
@@ -54,7 +54,7 @@ a few minutes for phones to see the change.
 
 ## Options
 
-A manifest can declare options; Prism draws them and the plugin reads them
+A manifest can declare options; Pillar draws them and the plugin reads them
 with `api.setting("key")`. The plugin restarts when one changes.
 
 ```json
@@ -70,7 +70,7 @@ with `api.setting("key")`. The plugin restarts when one changes.
 
 - `api.ui.addPropsTransform("ComponentName", fn)`: change what a part of
   Discord is given. `api.ui.hideComponent("ComponentName")`: stop it showing.
-  Names come from Prism's **Record screens** switch plus Export diagnostics
+  Names come from Pillar's **Record screens** switch plus Export diagnostics
   (`Prism/debug/components.json`).
 - `api.ui.alert(title, message)`: a system alert.
 - A setting of `"type": "action"` is a button on the plugin's page; it calls
@@ -84,7 +84,7 @@ with `api.setting("key")`. The plugin restarts when one changes.
 
 ## Rules for what goes here
 
-Plugins run inside Discord with the same access Prism has, so read the code
+Plugins run inside Discord with the same access Pillar has, so read the code
 before adding someone's plugin.
 
 - Cosmetic and UI changes only.
