@@ -299,7 +299,7 @@
     "id": "read-all",
     "name": "Read All",
     "description": "One button to mark every unread channel and DM as read.",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "authors": [
       "Prism"
     ],
@@ -320,14 +320,6 @@
       {
         "title": "Runs code",
         "detail": "A script, read by a reviewer before it was listed."
-      },
-      {
-        "title": "Reads from Discord: which channels are unread",
-        "detail": "It stays on your device."
-      },
-      {
-        "title": "Looks inside Discord for a part it needs",
-        "detail": "With its own search, which the reviewer checked."
       },
       {
         "title": "Acts only when you press its button: Mark everything as read",

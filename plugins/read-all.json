@@ -2,7 +2,7 @@
   "id": "read-all",
   "name": "Read All",
   "description": "One button to mark every unread channel and DM as read.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "authors": [
     "Prism"
   ],

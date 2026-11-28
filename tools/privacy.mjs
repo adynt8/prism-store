@@ -140,12 +140,12 @@ export function privacyFor(manifest, code) {
 
   const buttons = (manifest.settings || []).filter((s) => s && s.type === "action").map((s) => s.label);
   if (/\bactions\s*[:=]/.test(src) || buttons.length) {
-    const acts = /\.\s*dispatch\s*\(/.test(src);
+    const acts = /\.\s*dispatch\s*\(/.test(src) || /\bdiscord\s*\.\s*\w+\s*\(/.test(src);
     add(
       "Acts only when you press its button" + (buttons.length ? ": " + buttons.join(", ") : ""),
       acts ? "It asks Discord to do something you could do by hand. It never runs on its own." : "It never runs on its own.",
     );
-  } else if (/\.\s*dispatch\s*\(/.test(src)) {
+  } else if (/\.\s*dispatch\s*\(/.test(src) || /\bdiscord\s*\.\s*\w+\s*\(/.test(src)) {
     problems.push("it acts in Discord without a button for the user to press");
   }
 
