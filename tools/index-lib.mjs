@@ -15,6 +15,9 @@ const HEX = /^#[0-9a-fA-F]{6}$/;
 const HEX_ALPHA = /^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/;
 const PALETTE = ["bg", "secondary", "tertiary", "floating", "raised", "text", "muted", "accent", "link", "border"];
 const MAX_CODE = 200 * 1024;
+const DESKTOP_RULE_KEYS = ["hide", "when", "font", "textScale", "textColor"];
+/** Things Prism itself carries out when a plugin's button is pressed. */
+const PRISM_ACTIONS = ["markAllRead"];
 
 /**
  * Returns { plugins, themes, problems }. An entry with a problem is left out
@@ -64,6 +67,23 @@ export function buildIndex(root) {
       }
       if (!/__prismPlugin\s*=/.test(code)) fail(`${id}.js must set "var __prismPlugin = { default: { ... } }"`);
       if (/\basync\s+function\b|\bawait\s|\bclass\s+\w/.test(code.replace(/\/\/.*$/gm, ""))) fail(`${id}.js uses class or async/await, which Discord's JavaScript engine may not run`);
+    }
+    // Desktop never runs a plugin's script. A plugin can say what it does there as instructions instead.
+    if (manifest.desktop !== undefined) {
+      const d = manifest.desktop;
+      if (!d || typeof d !== "object" || !Array.isArray(d.rules) || d.rules.length > 64) fail('"desktop" must be { "rules": [...] }');
+      else {
+        for (const r of d.rules) {
+          const keys = r && typeof r === "object" && !Array.isArray(r) ? Object.keys(r) : null;
+          if (!keys || !keys.every((k) => DESKTOP_RULE_KEYS.includes(k) && (typeof r[k] === "string" || typeof r[k] === "number") && String(r[k]).length <= 80)) {
+            fail(`a desktop rule may only use ${DESKTOP_RULE_KEYS.join(", ")}, with plain values`);
+            break;
+          }
+        }
+      }
+    }
+    for (const s of Array.isArray(manifest.settings) ? manifest.settings : []) {
+      if (s && s.run !== undefined && !PRISM_ACTIONS.includes(s.run)) fail(`"run" must be one of: ${PRISM_ACTIONS.join(", ")}`);
     }
     const entry = { ...manifest };
     // Worked out here, never taken from the author.

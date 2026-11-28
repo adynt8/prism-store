@@ -2,7 +2,7 @@
   "id": "read-all",
   "name": "Read All",
   "description": "One button to mark every unread channel and DM as read.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "authors": [
     "Prism"
   ],
@@ -12,11 +12,16 @@
       "key": "markAll",
       "label": "Mark everything as read",
       "description": "Clears all unread markers and mention badges",
-      "type": "action"
+      "type": "action",
+      "run": "markAllRead"
     }
   ],
   "platforms": [
-    "ios"
+    "ios",
+    "desktop"
   ],
-  "main": "read-all.js"
+  "main": "read-all.js",
+  "desktop": {
+    "rules": []
+  }
 }

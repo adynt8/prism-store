@@ -2,7 +2,7 @@
   "id": "text-size",
   "name": "Text Size",
   "description": "Scales Discord's text up or down.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "authors": [
     "Prism"
   ],
@@ -38,7 +38,15 @@
     }
   ],
   "platforms": [
-    "ios"
+    "ios",
+    "desktop"
   ],
-  "main": "text-size.js"
+  "main": "text-size.js",
+  "desktop": {
+    "rules": [
+      {
+        "textScale": "$scale"
+      }
+    ]
+  }
 }

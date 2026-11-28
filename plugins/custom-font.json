@@ -1,8 +1,8 @@
 {
   "id": "custom-font",
   "name": "Custom Font",
-  "description": "Replaces Discord's font with one built into iOS. Code stays monospaced.",
-  "version": "1.0.0",
+  "description": "Replaces Discord's font with one built into your device. Code stays monospaced.",
+  "version": "1.0.1",
   "authors": [
     "Prism"
   ],
@@ -50,7 +50,15 @@
     }
   ],
   "platforms": [
-    "ios"
+    "ios",
+    "desktop"
   ],
-  "main": "custom-font.js"
+  "main": "custom-font.js",
+  "desktop": {
+    "rules": [
+      {
+        "font": "$font"
+      }
+    ]
+  }
 }

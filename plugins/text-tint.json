@@ -2,7 +2,7 @@
   "id": "text-tint",
   "name": "Text Tint",
   "description": "Gives text that has no colour of its own an accent colour.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "authors": [
     "Prism"
   ],
@@ -42,7 +42,15 @@
     }
   ],
   "platforms": [
-    "ios"
+    "ios",
+    "desktop"
   ],
-  "main": "text-tint.js"
+  "main": "text-tint.js",
+  "desktop": {
+    "rules": [
+      {
+        "textColor": "$color"
+      }
+    ]
+  }
 }
