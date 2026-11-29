@@ -1,0 +1,23 @@
+# Simple Profiles: Profiles with just the person: hides activity cards, badges, statuses, connections, mutuals, join dates and wishlists. One switch each.
+plugin "Simple Profiles"
+about "Profiles with just the person: hides activity cards, badges, statuses, connections, mutuals, join dates and wishlists. One switch each."
+version 1.1.0
+by "Pillar"
+note "Only changes your own screen. Screens already open update when you reopen them."
+
+switch activity "Hide activity cards" on
+describe activity "Games and music"
+switch badges "Hide badges" on
+switch status "Hide custom statuses" off
+switch connections "Hide connected accounts" off
+switch mutuals "Hide mutual friends and servers" off
+switch dates "Hide join dates" off
+switch wishlists "Hide wishlists" on
+
+hide activity-cards if $activity
+hide profile-badges if $badges
+hide custom-status if $status
+hide profile-connections if $connections
+hide profile-mutuals if $mutuals
+hide join-dates if $dates
+hide wishlists if $wishlists

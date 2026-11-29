@@ -1,0 +1,8 @@
+# No Shouting: Section headings in normal case instead of capitals.
+plugin "No Shouting"
+about "Section headings in normal case instead of capitals."
+version 1.1.0
+by "Pillar"
+note "Only changes your own screen. Screens already open update when you reopen them."
+
+text case normal

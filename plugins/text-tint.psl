@@ -1,0 +1,15 @@
+# Text Tint: an accent colour for text that has none of its own.
+plugin "Text Tint"
+about "Gives text that has no colour of its own an accent colour."
+version 2.0.0
+by "Pillar"
+
+choice color "Colour"
+option color "#b48cff" "Lavender" default
+option color "#7dc4ff" "Sky"
+option color "#7ee2b8" "Mint"
+option color "#ffb38a" "Peach"
+option color "#ff8fb1" "Rose"
+option color "#f5d76e" "Gold"
+
+text color $color

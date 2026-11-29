@@ -1,0 +1,15 @@
+# Text Size: scales Discord's text up or down.
+plugin "Text Size"
+about "Scales Discord's text up or down."
+version 2.0.0
+by "Pillar"
+note "On iPhone, chat messages are drawn by iOS itself and may keep their size."
+
+choice scale "Size"
+option scale 0.85 "85%"
+option scale 0.9 "90%"
+option scale 1.1 "110%" default
+option scale 1.2 "120%"
+option scale 1.35 "135%"
+
+text size $scale

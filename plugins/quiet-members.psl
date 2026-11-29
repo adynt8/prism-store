@@ -1,0 +1,12 @@
+# Quiet Members: Calmer member lists: hides what people are playing and leaderboard badges.
+plugin "Quiet Members"
+about "Calmer member lists: hides what people are playing and leaderboard badges."
+version 1.1.0
+by "Pillar"
+note "Only changes your own screen. Screens already open update when you reopen them."
+
+switch activity "Hide \"Playing…\" lines" on
+switch leaderboard "Hide leaderboard badges" on
+
+hide activity-status if $activity
+hide leaderboard-badges if $leaderboard

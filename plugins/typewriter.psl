@@ -1,0 +1,8 @@
+# Typewriter: Sets Discord in a typewriter face. American Typewriter on iPhone, Courier New on computers.
+plugin "Typewriter"
+about "Sets Discord in a typewriter face. American Typewriter on iPhone, Courier New on computers."
+version 1.1.0
+by "Pillar"
+note "Only changes your own screen. Screens already open update when you reopen them."
+
+text font "American Typewriter"

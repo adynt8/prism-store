@@ -1,0 +1,8 @@
+# No Voice Messages: Hides the microphone button in the message box, so you never send a voice message by accident.
+plugin "No Voice Messages"
+about "Hides the microphone button in the message box, so you never send a voice message by accident."
+version 1.1.0
+by "Pillar"
+note "Only changes your own screen. Screens already open update when you reopen them."
+
+hide voice-message-button

@@ -1,0 +1,18 @@
+# Custom Font: swaps Discord's font for one built into your device.
+plugin "Custom Font"
+about "Replaces Discord's font with one built into your device. Code stays monospaced and bold stays bold."
+version 2.0.0
+by "Pillar"
+note "On iPhone, chat messages are drawn by iOS itself and may keep Discord's font."
+
+choice font "Font"
+option font "System" "System (San Francisco)"
+option font "Avenir Next" "Avenir Next" default
+option font "Futura" "Futura"
+option font "Gill Sans" "Gill Sans"
+option font "Georgia" "Georgia"
+option font "Baskerville" "Baskerville"
+option font "Chalkboard SE" "Chalkboard SE"
+option font "Menlo" "Menlo"
+
+text font $font

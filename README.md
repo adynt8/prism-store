@@ -18,55 +18,40 @@ READMEs above say what the files look like.
   by hand; `tools/community-themes.json` lists which they are.
 - **Pull requests.** Plugins, and themes if you prefer, by adding files here.
 
-## What gets accepted
+## Plugins are PSL
 
-Every plugin is read before it's merged. A plugin:
+Plugins are written in PSL, the Pillar Smart Language: one `.psl` file of
+plain lines each (see [`plugins/README.md`](plugins/README.md)). A PSL plugin
+can only name what's in the PCC, the Pillar Classifier Collection: named
+parts of Discord, text effects, a little read-only data, and actions Pillar
+carries out when a button is pressed. It never runs code of its own, so it
+can't reach the internet, anyone's login or anything else Pillar doesn't
+allow. Scripts aren't accepted.
 
-- changes how Discord looks or adds a small convenience, and nothing else;
-- never reads, stores or sends tokens, passwords or messages;
-- does nothing on its own. A button for something you could do by hand is
-  fine, as long as it only acts when pressed and says what it does;
-- doesn't load more code from somewhere else.
+`tools/build-index.mjs` compiles every plugin with `tools/psl.mjs` and says,
+by line, anything that needs fixing. It runs on every pull request.
+`tools/psl.mjs` is generated from Pillar's own source; don't edit it here.
 
 Themes are only colours, so the only test is whether they look right.
 
 ## Privacy labels
 
 Every plugin is listed with a short, plain description of what it does and
-what it can see: "No code", "Reads text on your screen", "Acts only when you
-press its button", "Nothing leaves your device", and so on. People see these
-before they install.
-
-The labels are worked out from the plugin's own files when the index is
-built (`tools/privacy.mjs`). Authors don't write them and can't change them.
-The same check refuses a plugin whose code does something listed plugins may
-not do: connecting to the internet, building code at runtime, reaching
-outside the plugin API, encoded text, or anything mentioning tokens or
-passwords. It says which, on the pull request.
-
-This is a reading of the code, not a sandbox. It tells a reviewer and a user
-what to expect and catches the obvious; a reviewer still reads every code
-plugin before it's merged.
+what it can see ("No code", "Hides or shows parts of Discord", "Reads from
+Discord: server member counts", "Nothing leaves your device", ...). They're
+worked out from the plugin's own lines when it's compiled. Authors don't
+write them and can't change them.
 
 ## How it's served
 
 Phones don't read this repository directly. Every 20 minutes the Sign store
-workflow in Pillar's private repository checks this one (the same code check
-as on pull requests), rebuilds the indexes, records the SHA-256 of every
-plugin's code, applies Pillar's block list, signs the result and publishes it
-as `store/store.json` in `adynt8/prism-builds`. Installs only trust that
-signed list:
+workflow in Pillar's private repository compiles this one with Pillar's own
+copy of the tools (nothing here is run), applies Pillar's block list, signs
+the result and publishes it as `store/store.json` in `adynt8/prism-builds`.
+Installs only trust that signed list, and anything on the block list is
+turned off on every install.
 
-- a plugin's code is refused unless it matches the code that was here when
-  the list was signed, so a merged change reaches phones only through a new
-  signed list;
-- anything on the block list is turned off on every install.
-
-The indexes here (`plugins/index.json`, `themes/index.json`) are still rebuilt
-by a workflow whenever a file changes; don't edit them by hand. The same
-script runs on pull requests and says what's wrong with a file.
-
-Plugins are plain JavaScript, one file each, with no build step. Write
-without `class`, `async`/`await` or `import`.
+The indexes here (`plugins/index.json`, `themes/index.json`) are rebuilt by a
+workflow whenever a file changes; don't edit them by hand.
 
 Related: the runtime is published in `adynt8/prism-builds`.

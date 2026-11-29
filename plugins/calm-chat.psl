@@ -1,0 +1,18 @@
+# Calm Chat: Fewer things pulling at you while you read: the new-messages bar, the jump-to-latest button, unread pills and the wave sticker suggestion.
+plugin "Calm Chat"
+about "Fewer things pulling at you while you read: the new-messages bar, the jump-to-latest button, unread pills and the wave sticker suggestion."
+version 1.1.0
+by "Pillar"
+note "Only changes your own screen. Screens already open update when you reopen them."
+
+switch bar "Hide the new-messages bar" on
+switch jump "Hide the jump-to-latest button" off
+switch pills "Hide unread pills" on
+describe pills "At the edges of the channel and server lists"
+switch wave "Hide the wave sticker suggestion" on
+describe wave "In a new direct message"
+
+hide new-messages-bar if $bar
+hide jump-to-present if $jump
+hide unread-bars if $pills
+hide sticker-greeting if $wave

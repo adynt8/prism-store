@@ -1,0 +1,41 @@
+# Declutter: Hides extras you may not want: the gift button, nameplates, avatar decorations, profile effects, server tags, the typing line, Nitro offers, the shop button and pop-up tips.
+plugin "Declutter"
+about "Hides extras you may not want: the gift button, nameplates, avatar decorations, profile effects, server tags, the typing line, Nitro offers, the shop button and pop-up tips."
+version 2.2.0
+by "Pillar"
+note "Only hides things on your own screen. Screens already open update when you reopen them."
+
+switch gift "Hide the gift button" on
+describe gift "In the message box"
+switch nameplates "Hide nameplates" on
+describe nameplates "The decorative backgrounds behind names in lists"
+switch decorations "Hide avatar decorations" off
+switch effects "Hide profile effects" off
+describe effects "Animated effects on profiles"
+switch tags "Hide server tags" off
+describe tags "The small server badges next to names"
+switch typing "Hide the typing line" off
+describe typing "\"Someone is typing\" above the message box"
+switch upsells "Hide Nitro offers" off
+describe upsells "On your profile and in settings"
+switch shop "Hide the shop button" off
+describe shop "On your own profile tab"
+switch orbs "Hide the Orbs balance" off
+switch tips "Hide pop-up tips" off
+describe tips "The bubbles that point at new features"
+switch newBadges "Hide \"NEW\" labels" off
+switch nudges "Hide chat banners" off
+describe nudges "Suggestions above the message box"
+
+hide gift-button if $gift
+hide nameplates if $nameplates
+hide avatar-decorations if $decorations
+hide profile-effects if $effects
+hide server-tags if $tags
+hide typing-indicator if $typing
+hide nitro-upsells if $upsells
+hide shop-button if $shop
+hide orbs-balance if $orbs
+hide tips if $tips
+hide new-badges if $newBadges
+hide chat-nudges if $nudges

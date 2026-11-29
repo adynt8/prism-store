@@ -1,0 +1,8 @@
+# Tidy Server List: Ends the server list with your last server: hides the add-a-server button.
+plugin "Tidy Server List"
+about "Ends the server list with your last server: hides the add-a-server button."
+version 1.1.0
+by "Pillar"
+note "Only changes your own screen. Screens already open update when you reopen them."
+
+hide create-server-button

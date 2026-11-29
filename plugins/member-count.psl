@@ -1,0 +1,20 @@
+# Member Count: a server's online and total member counts next to its name.
+plugin "Member Count"
+about "Shows a server's online and total member counts next to its name."
+version 2.0.0
+by "Pillar"
+note "Counts come from what Discord has already loaded, so the online number can take a moment to appear after opening a server."
+
+choice show "Next to the server name"
+option show "both" "Online and members" default
+option show "members" "Members only"
+option show "online" "Online only"
+option show "off" "Off"
+
+switch chatHeader "Discord's member count in the chat header" on
+describe chatHeader "Turns on Discord's own, normally hidden, count under the channel name"
+
+show chat-header-member-count if $chatHeader
+add "  ·  {server.online} online / {server.members}" after {server.name} if $show is "both"
+add "  ·  {server.members}" after {server.name} if $show is "members"
+add "  ·  {server.online} online" after {server.name} if $show is "online"

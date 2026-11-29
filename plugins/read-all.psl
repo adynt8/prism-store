@@ -1,0 +1,11 @@
+# Read All: one button to mark every unread channel and DM as read.
+plugin "Read All"
+about "One button to mark every unread channel and DM as read."
+version 2.0.0
+by "Pillar"
+note "This tells Discord you've read everything, and it can't be undone. It only runs when you press the button."
+
+button markAll "Mark everything as read"
+describe markAll "Clears all unread markers and mention badges"
+
+on markAll do mark-all-read
