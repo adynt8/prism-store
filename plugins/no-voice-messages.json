@@ -1,0 +1,18 @@
+{
+  "id": "no-voice-messages",
+  "name": "No Voice Messages",
+  "description": "Hides the microphone button in the message box, so you never send a voice message by accident.",
+  "version": "1.0.0",
+  "authors": [
+    "Pillar"
+  ],
+  "note": "Only changes your own screen. Screens already open update when you reopen them.",
+  "rules": [
+    {
+      "hide": "voice-message-button"
+    }
+  ],
+  "platforms": [
+    "ios"
+  ]
+}

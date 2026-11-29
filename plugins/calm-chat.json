@@ -1,0 +1,60 @@
+{
+  "id": "calm-chat",
+  "name": "Calm Chat",
+  "description": "Fewer things pulling at you while you read: the new-messages bar, the jump-to-latest button, unread pills and the wave sticker suggestion.",
+  "version": "1.0.0",
+  "authors": [
+    "Pillar"
+  ],
+  "note": "Only changes your own screen. Screens already open update when you reopen them.",
+  "settings": [
+    {
+      "key": "bar",
+      "label": "Hide the new-messages bar",
+      "type": "switch",
+      "default": true
+    },
+    {
+      "key": "jump",
+      "label": "Hide the jump-to-latest button",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "key": "pills",
+      "label": "Hide unread pills",
+      "type": "switch",
+      "default": true,
+      "description": "At the edges of the channel and server lists"
+    },
+    {
+      "key": "wave",
+      "label": "Hide the wave sticker suggestion",
+      "type": "switch",
+      "default": true,
+      "description": "In a new direct message"
+    }
+  ],
+  "rules": [
+    {
+      "hide": "new-messages-bar",
+      "when": "bar"
+    },
+    {
+      "hide": "jump-to-present",
+      "when": "jump"
+    },
+    {
+      "hide": "unread-bars",
+      "when": "pills"
+    },
+    {
+      "hide": "sticker-greeting",
+      "when": "wave"
+    }
+  ],
+  "platforms": [
+    "ios",
+    "desktop"
+  ]
+}

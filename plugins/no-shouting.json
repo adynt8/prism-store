@@ -1,0 +1,20 @@
+{
+  "id": "no-shouting",
+  "name": "No Shouting",
+  "description": "Section headings in normal case instead of capitals.",
+  "version": "1.0.0",
+  "authors": [
+    "Pillar"
+  ],
+  "note": "Only changes your own screen. Screens already open update when you reopen them.",
+  "rules": [
+    {
+      "textStyle": {
+        "textTransform": "none"
+      }
+    }
+  ],
+  "platforms": [
+    "ios"
+  ]
+}

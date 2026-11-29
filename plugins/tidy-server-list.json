@@ -1,0 +1,19 @@
+{
+  "id": "tidy-server-list",
+  "name": "Tidy Server List",
+  "description": "Ends the server list with your last server: hides the add-a-server button.",
+  "version": "1.0.0",
+  "authors": [
+    "Pillar"
+  ],
+  "note": "Only changes your own screen. Screens already open update when you reopen them.",
+  "rules": [
+    {
+      "hide": "create-server-button"
+    }
+  ],
+  "platforms": [
+    "ios",
+    "desktop"
+  ]
+}

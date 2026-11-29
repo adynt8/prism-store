@@ -1,0 +1,28 @@
+{
+  "id": "typewriter",
+  "name": "Typewriter",
+  "description": "Sets Discord in a typewriter face. American Typewriter on iPhone, Courier New on computers.",
+  "version": "1.0.0",
+  "authors": [
+    "Pillar"
+  ],
+  "note": "Only changes your own screen. Screens already open update when you reopen them.",
+  "rules": [
+    {
+      "textStyle": {
+        "fontFamily": "American Typewriter"
+      }
+    }
+  ],
+  "desktop": {
+    "rules": [
+      {
+        "font": "Courier New"
+      }
+    ]
+  },
+  "platforms": [
+    "ios",
+    "desktop"
+  ]
+}

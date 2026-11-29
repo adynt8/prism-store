@@ -1,5 +1,79 @@
 [
   {
+    "id": "calm-chat",
+    "name": "Calm Chat",
+    "description": "Fewer things pulling at you while you read: the new-messages bar, the jump-to-latest button, unread pills and the wave sticker suggestion.",
+    "version": "1.0.0",
+    "authors": [
+      "Pillar"
+    ],
+    "note": "Only changes your own screen. Screens already open update when you reopen them.",
+    "settings": [
+      {
+        "key": "bar",
+        "label": "Hide the new-messages bar",
+        "type": "switch",
+        "default": true
+      },
+      {
+        "key": "jump",
+        "label": "Hide the jump-to-latest button",
+        "type": "switch",
+        "default": false
+      },
+      {
+        "key": "pills",
+        "label": "Hide unread pills",
+        "type": "switch",
+        "default": true,
+        "description": "At the edges of the channel and server lists"
+      },
+      {
+        "key": "wave",
+        "label": "Hide the wave sticker suggestion",
+        "type": "switch",
+        "default": true,
+        "description": "In a new direct message"
+      }
+    ],
+    "rules": [
+      {
+        "hide": "new-messages-bar",
+        "when": "bar"
+      },
+      {
+        "hide": "jump-to-present",
+        "when": "jump"
+      },
+      {
+        "hide": "unread-bars",
+        "when": "pills"
+      },
+      {
+        "hide": "sticker-greeting",
+        "when": "wave"
+      }
+    ],
+    "platforms": [
+      "ios",
+      "desktop"
+    ],
+    "privacy": [
+      {
+        "title": "No code",
+        "detail": "It's a list of instructions that Pillar carries out. It can't run anything of its own."
+      },
+      {
+        "title": "Hides or shows parts of Discord",
+        "detail": "Only parts Pillar has a name for, and only on your screen."
+      },
+      {
+        "title": "Nothing leaves your device",
+        "detail": "It has no way to connect to the internet or read your account."
+      }
+    ]
+  },
+  {
     "id": "custom-font",
     "name": "Custom Font",
     "description": "Replaces Discord's font with one built into your device. Code stays monospaced.",
@@ -304,6 +378,124 @@
     ]
   },
   {
+    "id": "no-shouting",
+    "name": "No Shouting",
+    "description": "Section headings in normal case instead of capitals.",
+    "version": "1.0.0",
+    "authors": [
+      "Pillar"
+    ],
+    "note": "Only changes your own screen. Screens already open update when you reopen them.",
+    "rules": [
+      {
+        "textStyle": {
+          "textTransform": "none"
+        }
+      }
+    ],
+    "platforms": [
+      "ios"
+    ],
+    "privacy": [
+      {
+        "title": "No code",
+        "detail": "It's a list of instructions that Pillar carries out. It can't run anything of its own."
+      },
+      {
+        "title": "Changes how text looks",
+        "detail": "It doesn't read what the text says."
+      },
+      {
+        "title": "Nothing leaves your device",
+        "detail": "It has no way to connect to the internet or read your account."
+      }
+    ]
+  },
+  {
+    "id": "no-voice-messages",
+    "name": "No Voice Messages",
+    "description": "Hides the microphone button in the message box, so you never send a voice message by accident.",
+    "version": "1.0.0",
+    "authors": [
+      "Pillar"
+    ],
+    "note": "Only changes your own screen. Screens already open update when you reopen them.",
+    "rules": [
+      {
+        "hide": "voice-message-button"
+      }
+    ],
+    "platforms": [
+      "ios"
+    ],
+    "privacy": [
+      {
+        "title": "No code",
+        "detail": "It's a list of instructions that Pillar carries out. It can't run anything of its own."
+      },
+      {
+        "title": "Hides or shows parts of Discord",
+        "detail": "Only parts Pillar has a name for, and only on your screen."
+      },
+      {
+        "title": "Nothing leaves your device",
+        "detail": "It has no way to connect to the internet or read your account."
+      }
+    ]
+  },
+  {
+    "id": "quiet-members",
+    "name": "Quiet Members",
+    "description": "Calmer member lists: hides what people are playing and leaderboard badges.",
+    "version": "1.0.0",
+    "authors": [
+      "Pillar"
+    ],
+    "note": "Only changes your own screen. Screens already open update when you reopen them.",
+    "settings": [
+      {
+        "key": "activity",
+        "label": "Hide \"Playing…\" lines",
+        "type": "switch",
+        "default": true
+      },
+      {
+        "key": "leaderboard",
+        "label": "Hide leaderboard badges",
+        "type": "switch",
+        "default": true
+      }
+    ],
+    "rules": [
+      {
+        "hide": "activity-status",
+        "when": "activity"
+      },
+      {
+        "hide": "leaderboard-badges",
+        "when": "leaderboard"
+      }
+    ],
+    "platforms": [
+      "ios",
+      "desktop"
+    ],
+    "privacy": [
+      {
+        "title": "No code",
+        "detail": "It's a list of instructions that Pillar carries out. It can't run anything of its own."
+      },
+      {
+        "title": "Hides or shows parts of Discord",
+        "detail": "Only parts Pillar has a name for, and only on your screen."
+      },
+      {
+        "title": "Nothing leaves your device",
+        "detail": "It has no way to connect to the internet or read your account."
+      }
+    ]
+  },
+  {
     "id": "read-all",
     "name": "Read All",
     "description": "One button to mark every unread channel and DM as read.",
@@ -341,6 +533,108 @@
       {
         "title": "Nothing leaves your device",
         "detail": "Its code doesn't connect to the internet, and Pillar turns it off if it ever tries."
+      }
+    ]
+  },
+  {
+    "id": "simple-profiles",
+    "name": "Simple Profiles",
+    "description": "Profiles with just the person: hides activity cards, badges, statuses, connections, mutuals, join dates and wishlists. One switch each.",
+    "version": "1.0.0",
+    "authors": [
+      "Pillar"
+    ],
+    "note": "Only changes your own screen. Screens already open update when you reopen them.",
+    "settings": [
+      {
+        "key": "activity",
+        "label": "Hide activity cards",
+        "type": "switch",
+        "default": true,
+        "description": "Games and music"
+      },
+      {
+        "key": "badges",
+        "label": "Hide badges",
+        "type": "switch",
+        "default": true
+      },
+      {
+        "key": "status",
+        "label": "Hide custom statuses",
+        "type": "switch",
+        "default": false
+      },
+      {
+        "key": "connections",
+        "label": "Hide connected accounts",
+        "type": "switch",
+        "default": false
+      },
+      {
+        "key": "mutuals",
+        "label": "Hide mutual friends and servers",
+        "type": "switch",
+        "default": false
+      },
+      {
+        "key": "dates",
+        "label": "Hide join dates",
+        "type": "switch",
+        "default": false
+      },
+      {
+        "key": "wishlists",
+        "label": "Hide wishlists",
+        "type": "switch",
+        "default": true
+      }
+    ],
+    "rules": [
+      {
+        "hide": "activity-cards",
+        "when": "activity"
+      },
+      {
+        "hide": "profile-badges",
+        "when": "badges"
+      },
+      {
+        "hide": "custom-status",
+        "when": "status"
+      },
+      {
+        "hide": "profile-connections",
+        "when": "connections"
+      },
+      {
+        "hide": "profile-mutuals",
+        "when": "mutuals"
+      },
+      {
+        "hide": "join-dates",
+        "when": "dates"
+      },
+      {
+        "hide": "wishlists",
+        "when": "wishlists"
+      }
+    ],
+    "platforms": [
+      "ios"
+    ],
+    "privacy": [
+      {
+        "title": "No code",
+        "detail": "It's a list of instructions that Pillar carries out. It can't run anything of its own."
+      },
+      {
+        "title": "Hides or shows parts of Discord",
+        "detail": "Only parts Pillar has a name for, and only on your screen."
+      },
+      {
+        "title": "Nothing leaves your device",
+        "detail": "It has no way to connect to the internet or read your account."
       }
     ]
   },
@@ -477,6 +771,81 @@
       {
         "title": "Nothing leaves your device",
         "detail": "Its code doesn't connect to the internet, and Pillar turns it off if it ever tries."
+      }
+    ]
+  },
+  {
+    "id": "tidy-server-list",
+    "name": "Tidy Server List",
+    "description": "Ends the server list with your last server: hides the add-a-server button.",
+    "version": "1.0.0",
+    "authors": [
+      "Pillar"
+    ],
+    "note": "Only changes your own screen. Screens already open update when you reopen them.",
+    "rules": [
+      {
+        "hide": "create-server-button"
+      }
+    ],
+    "platforms": [
+      "ios",
+      "desktop"
+    ],
+    "privacy": [
+      {
+        "title": "No code",
+        "detail": "It's a list of instructions that Pillar carries out. It can't run anything of its own."
+      },
+      {
+        "title": "Hides or shows parts of Discord",
+        "detail": "Only parts Pillar has a name for, and only on your screen."
+      },
+      {
+        "title": "Nothing leaves your device",
+        "detail": "It has no way to connect to the internet or read your account."
+      }
+    ]
+  },
+  {
+    "id": "typewriter",
+    "name": "Typewriter",
+    "description": "Sets Discord in a typewriter face. American Typewriter on iPhone, Courier New on computers.",
+    "version": "1.0.0",
+    "authors": [
+      "Pillar"
+    ],
+    "note": "Only changes your own screen. Screens already open update when you reopen them.",
+    "rules": [
+      {
+        "textStyle": {
+          "fontFamily": "American Typewriter"
+        }
+      }
+    ],
+    "desktop": {
+      "rules": [
+        {
+          "font": "Courier New"
+        }
+      ]
+    },
+    "platforms": [
+      "ios",
+      "desktop"
+    ],
+    "privacy": [
+      {
+        "title": "No code",
+        "detail": "It's a list of instructions that Pillar carries out. It can't run anything of its own."
+      },
+      {
+        "title": "Changes how text looks",
+        "detail": "It doesn't read what the text says."
+      },
+      {
+        "title": "Nothing leaves your device",
+        "detail": "It has no way to connect to the internet or read your account."
       }
     ]
   }

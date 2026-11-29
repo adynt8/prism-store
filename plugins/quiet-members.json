@@ -1,0 +1,38 @@
+{
+  "id": "quiet-members",
+  "name": "Quiet Members",
+  "description": "Calmer member lists: hides what people are playing and leaderboard badges.",
+  "version": "1.0.0",
+  "authors": [
+    "Pillar"
+  ],
+  "note": "Only changes your own screen. Screens already open update when you reopen them.",
+  "settings": [
+    {
+      "key": "activity",
+      "label": "Hide \"Playing…\" lines",
+      "type": "switch",
+      "default": true
+    },
+    {
+      "key": "leaderboard",
+      "label": "Hide leaderboard badges",
+      "type": "switch",
+      "default": true
+    }
+  ],
+  "rules": [
+    {
+      "hide": "activity-status",
+      "when": "activity"
+    },
+    {
+      "hide": "leaderboard-badges",
+      "when": "leaderboard"
+    }
+  ],
+  "platforms": [
+    "ios",
+    "desktop"
+  ]
+}
